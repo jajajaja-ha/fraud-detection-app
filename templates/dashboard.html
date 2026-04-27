@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Detection Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container dashboard-container">
+        <div class="card dashboard-card">
+            <div class="header">
+                <div class="icon-wrapper dashboard-icon">
+                    <i class="fas fa-shield-alt icon"></i>
+                </div>
+                <h1>Fraud Detection System</h1>
+                <p>AI-Powered Credit Card Analysis Dashboard</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <a href="/random" class="dashboard-nav-card">
+                    <div class="nav-icon-wrapper">
+                        <i class="fas fa-random"></i>
+                    </div>
+                    <h3>Random Transaction</h3>
+                    <p>Load a random transaction and analyze it for fraud detection in real-time.</p>
+                    <span class="nav-arrow"><i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="/upload" class="dashboard-nav-card">
+                    <div class="nav-icon-wrapper upload-icon">
+                        <i class="fas fa-file-csv"></i>
+                    </div>
+                    <h3>Upload CSV</h3>
+                    <p>Batch classify transactions by uploading a CSV file with your dataset.</p>
+                    <span class="nav-arrow"><i class="fas fa-arrow-right"></i></span>
+                </a>
+
+                <a href="/history" class="dashboard-nav-card">
+                    <div class="nav-icon-wrapper history-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>View History</h3>
+                    <p>Review all your recent predictions and analysis results in one place.</p>
+                    <span class="nav-arrow"><i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+
+            <div class="stats-section" id="statsSection">
+                <h3><i class="fas fa-chart-pie"></i> Quick Stats</h3>
+                <div class="stats-grid" id="statsGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDashboardStats();
+        });
+    </script>
+</body>
+</html>
+

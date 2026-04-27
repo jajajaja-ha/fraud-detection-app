@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Transaction - Fraud Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <div class="icon-wrapper">
+                    <i class="fas fa-random icon"></i>
+                </div>
+                <h1>Random Transaction</h1>
+                <p>Load and analyze a random transaction</p>
+            </div>
+
+            <div class="form-section">
+                <button onclick="loadRandomTransaction()" id="randomBtn">
+                    <span class="btn-content">
+                        <i class="fas fa-random"></i>
+                        Load Random Transaction
+                    </span>
+                    <div class="spinner" id="randomSpinner"></div>
+                </button>
+
+                <div id="transaction-display" class="transaction-display" style="display: none;">
+                    <h4><i class="fas fa-receipt"></i> Transaction Details</h4>
+                    <div class="transaction-grid" id="transaction-values"></div>
+                </div>
+
+                <button onclick="predict()" id="predictBtn" style="display: none;">
+                    <span class="btn-content">
+                        <i class="fas fa-search"></i>
+                        Analyze Transaction
+                    </span>
+                    <div class="spinner" id="spinner"></div>
+                </button>
+            </div>
+
+            <div id="result" class="result">
+                <i class="fas fa-info-circle"></i>
+                Click "Load Random Transaction" to begin
+            </div>
+
+            <div class="actions">
+                <button onclick="window.location.href='/dashboard'" class="btn-secondary">
+                    <i class="fas fa-home"></i> Back to Dashboard
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+

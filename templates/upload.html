@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload CSV - Fraud Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <div class="icon-wrapper upload-icon">
+                    <i class="fas fa-file-csv icon"></i>
+                </div>
+                <h1>Batch Classification</h1>
+                <p>Upload a CSV file for bulk fraud analysis</p>
+            </div>
+
+            <div class="form-section upload-section">
+                <p class="upload-hint">Upload a CSV file with columns: Time, V1-V28, Amount</p>
+                <div class="file-input-wrapper">
+                    <input type="file" id="csvFile" accept=".csv" hidden>
+                    <button onclick="document.getElementById('csvFile').click()" id="selectFileBtn">
+                        <span class="btn-content">
+                            <i class="fas fa-folder-open"></i>
+                            <span id="fileLabel">Choose CSV File</span>
+                        </span>
+                    </button>
+                    <button onclick="uploadCSV()" id="uploadBtn" style="display:none;">
+                        <span class="btn-content">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            Classify Dataset
+                        </span>
+                        <div class="spinner" id="uploadSpinner"></div>
+                    </button>
+                </div>
+            </div>
+
+            <div id="batch-results" class="batch-results" style="display: none;">
+                <h3><i class="fas fa-chart-bar"></i> Batch Results</h3>
+                <div class="summary-cards" id="summaryCards"></div>
+                <div class="table-container">
+                    <table class="results-table" id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Time</th>
+                                <th>Amount</th>
+                                <th>Prediction</th>
+                                <th>Risk %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsTableBody"></tbody>
+                    </table>
+                </div>
+                <button onclick="downloadResultsCSV()" class="btn-secondary download-btn">
+                    <i class="fas fa-download"></i> Download Results CSV
+                </button>
+            </div>
+
+            <div id="result" class="result" style="display: none;"></div>
+
+            <div class="actions">
+                <button onclick="window.location.href='/dashboard'" class="btn-secondary">
+                    <i class="fas fa-home"></i> Back to Dashboard
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+

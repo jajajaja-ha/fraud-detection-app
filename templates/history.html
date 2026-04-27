@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - Fraud Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container history-container">
+        <div class="card">
+            <div class="header">
+                <div class="icon-wrapper history-icon">
+                    <i class="fas fa-history icon"></i>
+                </div>
+                <h1>Prediction History</h1>
+                <p>Review all your recent fraud detection analyses</p>
+            </div>
+
+            <div class="history-toolbar">
+                <div class="history-stats" id="historyStats"></div>
+                <button onclick="clearHistory()" class="btn-danger">
+                    <i class="fas fa-trash-alt"></i> Clear History
+                </button>
+            </div>
+
+            <div id="history-content" class="history-content">
+                <div id="history-list" class="history-list-full"></div>
+            </div>
+
+            <div id="empty-history" class="empty-state" style="display: none;">
+                <i class="fas fa-inbox"></i>
+                <h3>No History Yet</h3>
+                <p>Start analyzing transactions to see your history here.</p>
+                <button onclick="window.location.href='/random'" class="btn-primary">
+                    <i class="fas fa-random"></i> Analyze a Transaction
+                </button>
+            </div>
+
+            <div class="actions">
+                <button onclick="window.location.href='/dashboard'" class="btn-secondary">
+                    <i class="fas fa-home"></i> Back to Dashboard
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadHistoryPage();
+        });
+    </script>
+</body>
+</html>
+
